@@ -1,0 +1,55 @@
+# xObsBeam compression algorithms
+
+![image](https://user-images.githubusercontent.com/528974/229695123-33b165ba-019a-48ce-9197-3d203627352b.png)
+
+## Quick overview
+
+### Compression algorithms
+| Algorithm | Lossiness | Color formats | CPU usage | Bandwidth usage | Needs external library? |
+| --- | --- | --- | --- | --- | --- |
+| None (raw) | Lossless | All (including HDR) | Low | Very high (see table below) | No |
+| QOI* | Lossless | BGRA | High | High | No |
+| QOIR | Lossless | BGRA | Medium | High | Yes |
+| QOY | Lossless | NV12 | Medium | Medium | No |
+| LZ4* | Lossless | All (including HDR) | Medium | High | No |
+| Density | Lossless | All (including HDR) | Low | High | Yes |
+| JPEG | Lossy | NV12, I420, I444, BGRA | Medium | Low | Yes |
+
+*LZ4 is very similar to Density, but has a higher CPU usage with roughly the same bandwidth demand, therefore it is hidden when the better Density algorithm is available on the system.
+
+*QOI is very similar to QOIR, but has a higher CPU usage with a bit higher bandwidth demand, therefore it is hidden when the better QOIR algorithm is available on the system.
+
+### Bandwidth demand
+How much bandwidth is still needed for each compression algorithm depends heavily on the content of the video feed, a general prediction cannot be made. As a reference, here is the raw net bandwidth usage of some common resolutions and framerates:
+
+| Resolution | FPS | NV12/I420 bandwidth | I444/P010/I010 bandwidth | BGRA bandwidth |
+| --- | --- | --- | --- | --- |
+| 720p | 30 | 312 Mpbs | 632 Mpbs | 840 Mbps |
+| 720p | 60 | 632 Mpbs | 1264 Mpbs | 1680 Mbps |
+| 900p | 30 | 488 Mpbs | 984 Mpbs | 1312 Mbps |
+| 900p | 60 | 984 Mpbs | 1976 Mpbs | 2632 Mbps |
+| 1080p (FHD) | 30 | 704 Mpbs | 1416 Mpbs | 1896 Mbps |
+| 1080p (FHD) | 60 | 1416 Mpbs | 2840 Mpbs | 3792 Mbps |
+| 1440p (2K) | 30 | 1264 Mpbs | 2528 Mpbs | 3368 Mbps |
+| 1440p (2K) | 60 | 2528 Mpbs | 5056 Mpbs | 6744 Mbps |
+| 2160p (4K) | 30 | 2840 Mpbs | 5688 Mpbs | 7592 Mbps |
+| 2160p (4K) | 60 | 5688 Mpbs | 11384 Mpbs | 15184 Mpbs |
+
+### Which should I use?
+* If you want to transmit between OBS instances on the same computer or have a network that is faster than the most widespread 1G setup you should check first whether the resolution, FPS and color format you want to transmit could be sent **raw** without compression, since this has the lowest CPU usage impact. Otherwise you want to look at the compression options.
+* **QOI(R)** should only be used when you want to transmit BGRA color format anyway for other reasons, using BGRA in OBS only for the sake of using **QOI(R)** doesn't make sense, since switching to BGRA alone already comes with a CPU usage and bandwidth hit of its own.
+* If your network can almost handle the bandwidth of the raw feed but not quite, **Density** might give you just the little bit of bandwidth usage reduction that you need for almost no CPU usage impact at strength 1, or an even more reduced bandwidth usage at strength 2 with a bit higher CPU usage comparable to that of NDI. By this you are not limited to any color format and can retain the original quality of your feed.
+* If **Density** compressed bandwidth usage is still too high, going with NV12 and the **QOY** algorithm is an option to get a bit more bandwidth reduction at the cost of only slightly higher CPU usage, while still staying lossless (except for the quality loss NV12 already has by itself), the CPU usage should be similar to **Density** at strength 2, and therefore comparable to NDI.
+* If your network isn't sufficient for any of the other options, nothing will beat the very low bandwidth usage of **JPEG** compression, even at the high default quality level of 90. Just like NDI it's a lossy algorithm, but at the default quality level 90 a human will be hardly be able to really tell the difference. CPU usage is the highest of all algorithms (and a bit higher than NDI), but still manageable for most systems.
+
+### Algorithms not used
+During beta phase of this plugin several algorithms have been implemented and tested and removed after they didn't seem to be useful in any scenario:
+* **WebP**: extremely high CPU usage with mediocre compression at best
+* **PNG**: extremely high CPU usage (even with the fast FPNGE implementation) with mediocre compression at best
+* **JPEG lossless**: good compression, but extremely high CPU usage
+* **QOIR lossy**: worse than JPEG in every single aspect (CPU usage, compression ratio, visual quality)
+
+These were not implemented or tested but ruled out based on their characteristics:
+* **AV1**: API complex to use, looking at video implementations of it, it's supposed to be still slower than all other options that Beam offers
+* **JPEG-XL**: According to [these benchmarks](https://github.com/nigeltao/qoir#lossless-benchmarks) all variants are very slow
+
