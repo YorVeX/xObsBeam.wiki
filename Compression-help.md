@@ -8,12 +8,12 @@
 | Algorithm | Lossiness | Color formats | CPU usage | Bandwidth usage | Needs external library? |
 | --- | --- | --- | --- | --- | --- |
 | None (raw) | Lossless | All (including HDR) | Low | Very high (see table below) | No |
-| QOI* | Lossless | BGRA | High | High | No |
-| QOIR | Lossless | BGRA | Medium | High | Yes ([more info](https://github.com/YorVeX/xObsBeam/tree/main/lib/QoirLib#using-the-wrapper-class)) |
-| QOY | Lossless | NV12 | Medium | Medium | No |
-| LZ4* | Lossless | All (including HDR) | Medium | High | No |
-| Density | Lossless | All (including HDR) | Low | High | Yes ([more info](https://github.com/YorVeX/xObsBeam/tree/main/lib/Density#using-the-wrapper-class)) |
-| JPEG | Lossy | NV12, I420, I444, BGRA | Medium | Low | Yes ([more info](https://github.com/YorVeX/xObsBeam/tree/main/lib/libjpeg-turbo#using-the-wrapper-class)) |
+| [QOI](https://github.com/phoboslab/qoi)* | Lossless | BGRA | High | High | No |
+| [QOIR](https://github.com/nigeltao/qoir) | Lossless | BGRA | Medium | High | Yes ([more info](https://github.com/YorVeX/xObsBeam/tree/main/lib/QoirLib#using-the-wrapper-class)) |
+| [QOY](github.com/Chainfire/qoy) | Lossless | NV12 | Medium | Medium | No |
+| [LZ4](https://github.com/MiloszKrajewski/K4os.Compression.LZ4)* | Lossless | All (including HDR) | Medium | High | No |
+| [Density](https://github.com/k0dai/density) | Lossless | All (including HDR) | Low | High | Yes ([more info](https://github.com/YorVeX/xObsBeam/tree/main/lib/Density#using-the-wrapper-class)) |
+| [JPEG](https://github.com/libjpeg-turbo/libjpeg-turbo) | Lossy | NV12, I420, I444, BGRA | Medium | Low | Yes ([more info](https://github.com/YorVeX/xObsBeam/tree/main/lib/libjpeg-turbo#using-the-wrapper-class)) |
 
 *LZ4 is very similar to Density, but has a higher CPU usage with roughly the same bandwidth demand, therefore it is hidden when the better Density algorithm is available on the system.
 
