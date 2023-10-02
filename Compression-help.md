@@ -9,11 +9,11 @@
 | --- | --- | --- | --- | --- | --- |
 | None (raw) | Lossless | All (including HDR) | Low | Very high (see table below) | No |
 | QOI* | Lossless | BGRA | High | High | No |
-| QOIR | Lossless | BGRA | Medium | High | Yes |
+| QOIR | Lossless | BGRA | Medium | High | Yes ([more info](https://github.com/YorVeX/xObsBeam/tree/main/lib/QoirLib#using-the-wrapper-class)) |
 | QOY | Lossless | NV12 | Medium | Medium | No |
 | LZ4* | Lossless | All (including HDR) | Medium | High | No |
-| Density | Lossless | All (including HDR) | Low | High | Yes |
-| JPEG | Lossy | NV12, I420, I444, BGRA | Medium | Low | Yes |
+| Density | Lossless | All (including HDR) | Low | High | Yes ([more info](https://github.com/YorVeX/xObsBeam/tree/main/lib/Density#using-the-wrapper-class)) |
+| JPEG | Lossy | NV12, I420, I444, BGRA | Medium | Low | Yes ([more info](https://github.com/YorVeX/xObsBeam/tree/main/lib/libjpeg-turbo#using-the-wrapper-class)) |
 
 *LZ4 is very similar to Density, but has a higher CPU usage with roughly the same bandwidth demand, therefore it is hidden when the better Density algorithm is available on the system.
 
