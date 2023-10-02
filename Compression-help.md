@@ -1,5 +1,7 @@
 # xObsBeam compression algorithms
 
+<!-- ⚠️ The "More info on compression" button in the Beam settings window links here and needs to be changed in case this URL changes. -->
+
 ![image](https://user-images.githubusercontent.com/528974/229695123-33b165ba-019a-48ce-9197-3d203627352b.png)
 
 ## Quick overview
