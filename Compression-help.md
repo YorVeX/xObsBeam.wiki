@@ -21,6 +21,8 @@
 
 *QOI is very similar to QOIR, but has a higher CPU usage with a bit higher bandwidth demand, therefore it is hidden when the better QOIR algorithm is available on the system.
 
+Only feeds with BGRA color format would be truly lossless, because YUV formats like NV12 (the default in OBS), I420 or I444 already lose some color information of the original data before any compression is even applied, but they also drastically reduce the bandwidth demand, without extra CPU or GPU usage, so using them is usually a good deal. BGRA on the other hand will make you lose GPU hardware acceleration and therefore increase CPU usage from OBS even before Beam comes into play.
+
 ### Bandwidth demand
 How much bandwidth is still needed for each compression algorithm depends heavily on the content of the video feed, a general prediction cannot be made. As a reference, here is the raw net bandwidth usage of some common resolutions and framerates:
 
