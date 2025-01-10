@@ -12,7 +12,7 @@
 | None (raw) | Lossless | All (including HDR) | Yes | Low | Very high (see table below) | No |
 | [QOI](https://github.com/phoboslab/qoi)* | Lossless | BGRA | Yes | High | High | No |
 | [QOIR](https://github.com/nigeltao/qoir) | Lossless | BGRA | Yes | Medium | High | Yes ([more info](https://github.com/YorVeX/xObsBeam/tree/main/lib/QoirLib#using-the-wrapper-class)) |
-| [QOY](github.com/Chainfire/qoy) | Lossless | NV12 | No | Medium | Medium | No |
+| [QOY](https://github.com/Chainfire/qoy) | Lossless | NV12 | No | Medium | Medium | No |
 | [LZ4](https://github.com/MiloszKrajewski/K4os.Compression.LZ4)* | Lossless | All (including HDR) | Yes | Medium | High | No |
 | [Density](https://github.com/k0dai/density) | Lossless | All (including HDR) | Yes | Low | High | Yes ([more info](https://github.com/YorVeX/xObsBeam/tree/main/lib/Density#using-the-wrapper-class)) |
 | [JPEG](https://github.com/libjpeg-turbo/libjpeg-turbo) | Lossy | NV12, I420, I444, BGRA | No | Medium | Low | Yes ([more info](https://github.com/YorVeX/xObsBeam/tree/main/lib/libjpeg-turbo#using-the-wrapper-class)) |
